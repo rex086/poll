@@ -9,5 +9,5 @@ class Poll(models.Model):
 
 class Option(models.Model):
     title = models.CharField("選項文字", max_length=64)
-    votes = models.IntegerChoices("票數", default = 0 )
-    poll_id = models.IntegerChoices("所屬投票主題")
+    votes = models.IntegerField("票數", default = 0 )
+    poll_id = models.IntegerField("所屬投票主題")

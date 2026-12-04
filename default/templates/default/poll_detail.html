@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %} 查看主題 {% endblock %}
+{% block main%}
+<hi>{{poll.subject}}</hi>
+    <p>{{poll.desc |linebreaksbr}}</p>
+    <ul>
+        {% for option in option_list %}
+        <li>{{option.title}} - {{option.votes}}
+        <a href="{% url 'vote' option.id %}">投票</a></li>
+        {%endfor %}
+    </ul>
+
+    <a href = "{% url 'pl'%}"> back to poll list</a>
+{% endblock%}
