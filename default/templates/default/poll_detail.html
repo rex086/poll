@@ -3,6 +3,7 @@
 {% block main%}
     <h1>{{poll.subject}}</h1>
     <a href ="{% url 'pe' poll.id %}">修改一波哈</a>
+    <a href ="{% url 'pd' poll.id %}">刪除</a>
     <p>{{poll.desc |linebreaksbr}}</p>
 
     <ul>
