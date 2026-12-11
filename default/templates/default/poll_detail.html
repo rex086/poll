@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% block title %} 查看主題 {% endblock %}
 {% block main%}
-<hi>{{poll.subject}}</hi>
+    <h1>{{poll.subject}}</h1>
+    <a href ="{% url 'pe' poll.id %}">修改一波哈</a>
     <p>{{poll.desc |linebreaksbr}}</p>
+
     <ul>
         {% for option in option_list %}
         <li>{{option.title}} - {{option.votes}}

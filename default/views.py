@@ -4,6 +4,7 @@ from django.views.generic import ListView
 from django.views.generic import DetailView
 from django.views.generic import RedirectView,CreateView,UpdateView,DeleteView
 from django.urls import reverse,reverse_lazy
+#from django.views.generic import *
 # Create your views here.
 def poll_list(req):
     polls = Poll.objects.all()
@@ -35,3 +36,14 @@ class PollCreate(CreateView):#model和createview一定要放 沒指定的話不�
     success_url= reverse_lazy('pl')#每次創立完之後你要回哪裡
     def get_success_url(self):
         return reverse_lazy("pv",kwargs ={'pk': self.object.id})
+class PollEdit(UpdateView):
+    model = Poll
+    fields = '__all__'
+
+    def get_success_url(self):
+        return reverse_lazy("pv",kwargs ={'pk': self.object.id})
+class PollDelete(DeleteView):
+    model = Poll
+    success_url = reverse_lazy('pl')
+
+    
