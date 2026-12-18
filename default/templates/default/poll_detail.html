@@ -1,15 +1,22 @@
 {% extends 'base.html' %}
-{% block title %} 查看主題 {% endblock %}
+{% block title %} 查看主題: {{ poll.subject }} {% endblock %}
 {% block main%}
     <h1>{{poll.subject}}</h1>
     <a href ="{% url 'pe' poll.id %}">修改一波哈</a>
     <a href ="{% url 'pd' poll.id %}">刪除</a>
+    <a href ="{% url 'oc' poll.id %}">新增投票選項</a>
     <p>{{poll.desc |linebreaksbr}}</p>
 
     <ul>
         {% for option in option_list %}
-        <li>{{option.title}} - {{option.votes}}
-        <a href="{% url 'vote' option.id %}">投票</a></li>
+        <li>
+            {{option.title}} - {{option.votes}}票<li>
+            
+            <a href="{% url 'vote' option.id %}">投票</a>
+            <a href="{% url 'oe' poll.id option.id %}">修改</a>
+            <a href="{% url 'od' poll.id option.id %}">刪除</a>
+        </li>
+
         {%endfor %}
     </ul>
 
